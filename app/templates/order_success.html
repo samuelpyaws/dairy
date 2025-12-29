@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Successful</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f6f8fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .success-box {
+            background: #ffffff;
+            padding: 40px;
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .success-icon {
+            font-size: 60px;
+            color: #28a745;
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            color: #28a745;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #555;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .btn-group a {
+            display: inline-block;
+            text-decoration: none;
+            padding: 12px 22px;
+            margin: 5px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-home {
+            background: #007bff;
+            color: #fff;
+        }
+
+        .btn-home:hover {
+            background: #0056b3;
+        }
+
+        .btn-orders {
+            background: #28a745;
+            color: #fff;
+        }
+
+        .btn-orders:hover {
+            background: #1e7e34;
+        }
+
+        .brand {
+            margin-top: 25px;
+            font-size: 13px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="success-box">
+        <div class="success-icon">✅</div>
+
+        <h2>Order Placed Successfully!</h2>
+
+        <p>
+            Thank you for ordering from <strong>Bethapudi Lakshmi Pranavi Dairy</strong>.
+            Your order has been received and will be processed shortly.
+        </p>
+
+        <div class="btn-group">
+            <a href="{% url 'home' %}" class="btn-home">Continue Shopping</a>
+            <a href="{% url 'my_orders' %}" class="btn-orders">View Orders</a>
+        </div>
+
+        <div class="brand">
+            🥛 Freshness you can trust
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Failed</title>
+</head>
+<body>
+    <div style="text-align: center; padding: 50px;">
+        <h2 style="color: #d9534f;">Payment Failed</h2>
+        <p>{{ error|default:"Something went wrong with your payment." }}</p>
+        <p>Your payment was not successful. Please try again.</p>
+        
+        <div style="margin-top: 30px;">
+            <a href="{% url 'cart' %}" style="padding: 10px 20px; background: #0275d8; color: white; text-decoration: none; border-radius: 5px;">
+                Back to Cart
+            </a>
+            <a href="{% url 'home' %}" style="padding: 10px 20px; background: #5bc0de; color: white; text-decoration: none; border-radius: 5px; margin-left: 10px;">
+                Continue Shopping
+            </a>
+        </div>
+    </div>
+</body>
+</html>

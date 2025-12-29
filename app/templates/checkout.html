@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout</title>
+</head>
+<body>
+    <h2>Checkout</h2>
+    
+    <table border="1">
+        <tr>
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Total</th>
+        </tr>
+        {% for item in items %}
+        <tr>
+            <td>{{ item.product.name }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>₹{{ item.product.price }}</td>
+            <td>₹{{ item.amount }}</td>
+        </tr>
+        {% endfor %}
+        <tr>
+            <td colspan="3"><strong>Total:</strong></td>
+            <td><strong>₹{{ total }}</strong></td>
+        </tr>
+    </table>
+    
+    <button id="pay-button">Pay Now</button>
+    
+    <!-- Hidden form to submit payment data -->
+    <form action="{% url 'payment_success' %}" method="POST" id="razorpay-form">
+        {% csrf_token %}
+        <input type="hidden" name="razorpay_payment_id" id="razorpay_payment_id">
+        <input type="hidden" name="razorpay_order_id" id="razorpay_order_id">
+        <input type="hidden" name="razorpay_signature" id="razorpay_signature">
+    </form>
+    
+    <!-- Razorpay JavaScript SDK -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    
+    <script>
+    var options = {
+        "key": "{{ razorpay_key }}",                    // Your Razorpay Key ID
+        "amount": "{{ total|floatformat:0 }}00",        // Amount in paise
+        "currency": "INR",                               // Currency
+        "name": "Your Store Name",                       // Business name
+        "description": "Order Payment",                  // Description
+        "order_id": "{{ razorpay_order_id }}",          // Order ID from backend
+        "handler": function (response){
+            // On successful payment
+            document.getElementById("razorpay_payment_id").value = response.razorpay_payment_id;
+            document.getElementById("razorpay_order_id").value = response.razorpay_order_id;
+            document.getElementById("razorpay_signature").value = response.razorpay_signature;
+            document.getElementById("razorpay-form").submit();
+        },
+        "prefill": {
+            "name": "Customer Name",
+            "email": "customer@example.com",
+            "contact": "9999999999"
+        },
+        "theme": {
+            "color": "#3399cc"                          // Theme color
+        }
+    };
+    
+    document.getElementById('pay-button').onclick = function(e){
+        e.preventDefault();
+        var rzp = new Razorpay(options);
+        rzp.open();
+    };
+    </script>
+</body>
+</html>

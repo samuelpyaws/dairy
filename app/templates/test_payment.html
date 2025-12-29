@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h3>Test Razorpay Integration</h3>
+    <p>Order ID: {{ order_id }}</p>
+    <p>Key: {{ key|slice:":10" }}...</p>
+    
+    <button id="test-pay">Test Pay ₹1</button>
+    
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script>
+    document.getElementById('test-pay').onclick = function(){
+        var options = {
+            "key": "{{ key }}",
+            "amount": "100",
+            "currency": "INR",
+            "name": "Test Shop",
+            "description": "Test Payment",
+            "order_id": "{{ order_id }}",
+            "handler": function(response){
+                alert("Success! Payment ID: " + response.razorpay_payment_id);
+                console.log(response);
+            },
+            "prefill": {
+                "name": "Test User",
+                "email": "test@example.com",
+                "contact": "9999999999"
+            },
+            "theme": {"color": "#F37254"}
+        };
+        
+        var rzp = new Razorpay(options);
+        rzp.open();
+    };
+    </script>
+</body>
+</html>

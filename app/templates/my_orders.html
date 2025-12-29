@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f1f3f6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        h2 {
+            margin: 0;
+            color: #222;
+        }
+
+        .home-btn {
+            text-decoration: none;
+            background: #007bff;
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .home-btn:hover {
+            background: #0056b3;
+        }
+
+        .order-card {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .order-header {
+            background: #f7f7f7;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .order-id {
+            font-weight: bold;
+            color: #111;
+        }
+
+        .order-date {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .order-body {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .order-info p {
+            margin: 6px 0;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .order-amount {
+            font-size: 18px;
+            font-weight: bold;
+            color: #b12704;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+
+        .paid {
+            background: #e6f4ea;
+            color: #137333;
+        }
+
+        .pending {
+            background: #fff4e5;
+            color: #b26a00;
+        }
+
+        .empty {
+            text-align: center;
+            background: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+
+        .empty h4 {
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        .empty a {
+            text-decoration: none;
+            background: #007bff;
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .empty a:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- 🔹 Top Bar -->
+    <div class="top-bar">
+        <h2>My Orders</h2>
+        <a href="{% url 'home' %}" class="home-btn">← Back to Home</a>
+    </div>
+
+    {% for o in orders %}
+    <div class="order-card">
+
+        <div class="order-header">
+            <div class="order-id">Order #{{ o.id }}</div>
+            <div class="order-date">Placed on {{ o.created_at }}</div>
+        </div>
+
+        <div class="order-body">
+            <div class="order-info">
+                <p>Total Amount: 
+                    <span class="order-amount">₹{{ o.total_amount }}</span>
+                </p>
+
+                {% if o.status == "Paid" %}
+                    <span class="status paid">✔ Paid</span>
+                {% else %}
+                    <span class="status pending">⏳ Pending</span>
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+    {% empty %}
+    <div class="empty">
+        <h4>No orders yet</h4>
+        <a href="{% url 'home' %}">Start Shopping</a>
+    </div>
+    {% endfor %}
+
+</div>
+
+</body>
+</html>
